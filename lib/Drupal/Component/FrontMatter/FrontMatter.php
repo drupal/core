@@ -64,6 +64,13 @@ class FrontMatter {
   protected $parsed;
 
   /**
+   * A serializer.
+   *
+   * @var string
+   */
+  protected $serializer;
+
+  /**
    * FrontMatter constructor.
    *
    * @param string $source
@@ -74,9 +81,10 @@ class FrontMatter {
    */
   public function __construct(
     protected string $source,
-    protected string $serializer = '\Drupal\Component\Serialization\Yaml',
+    string $serializer = '\Drupal\Component\Serialization\Yaml',
   ) {
-    assert(is_subclass_of($this->serializer, SerializationInterface::class), sprintf('The $serializer parameter must reference a class that implements %s.', SerializationInterface::class));
+    assert(is_subclass_of($serializer, SerializationInterface::class), sprintf('The $serializer parameter must reference a class that implements %s.', SerializationInterface::class));
+    $this->serializer = $serializer;
   }
 
   /**

@@ -32,10 +32,16 @@ use ReflectionException;
 class StaticReflectionClass extends ReflectionClass
 {
 
-    public function __construct(
-        private StaticReflectionParser $staticReflectionParser,
-    )
+    /**
+     * The static reflection parser object.
+     *
+     * @var StaticReflectionParser
+     */
+    private $staticReflectionParser;
+
+    public function __construct(StaticReflectionParser $staticReflectionParser)
     {
+        $this->staticReflectionParser = $staticReflectionParser;
     }
 
     /**

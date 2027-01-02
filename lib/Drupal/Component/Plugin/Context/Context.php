@@ -12,18 +12,30 @@ use Symfony\Component\Validator\Validation;
 class Context implements ContextInterface {
 
   /**
+   * The value of the context.
+   *
+   * @var mixed
+   */
+  protected $contextValue;
+
+  /**
+   * The definition to which a context must conform.
+   *
+   * @var \Drupal\Component\Plugin\Context\ContextDefinitionInterface
+   */
+  protected $contextDefinition;
+
+  /**
    * Create a context object.
    *
-   * @param \Drupal\Component\Plugin\Context\ContextDefinitionInterface $contextDefinition
+   * @param \Drupal\Component\Plugin\Context\ContextDefinitionInterface $context_definition
    *   The context definition.
-   * @param mixed|null $contextValue
+   * @param mixed|null $context_value
    *   The value of the context.
    */
-  public function __construct(
-    protected /* ContextDefinitionInterface */ $contextDefinition,
-    protected $contextValue = NULL,
-  ) {
-    assert($contextDefinition instanceof ContextDefinitionInterface);
+  public function __construct(ContextDefinitionInterface $context_definition, $context_value = NULL) {
+    $this->contextDefinition = $context_definition;
+    $this->contextValue = $context_value;
   }
 
   /**
