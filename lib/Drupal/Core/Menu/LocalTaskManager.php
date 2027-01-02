@@ -141,7 +141,9 @@ class LocalTaskManager extends DefaultPluginManager implements LocalTaskManagerI
    */
   public function getLocalTasksForRoute($route_name) {
     if (!isset($this->instances[$route_name])) {
-      $this->instances[$route_name] = [];
+      // Only set the property once the tree is complete, because a fiber can be
+      // suspended during the build.
+      $instances = [];
       if ($cache = $this->cacheBackend->get($this->cacheKey . ':' . $route_name)) {
         $base_routes = $cache->data['base_routes'];
         $parents = $cache->data['parents'];
@@ -206,7 +208,7 @@ class LocalTaskManager extends DefaultPluginManager implements LocalTaskManagerI
           $next_parent = FALSE;
           foreach ($children[$parent] as $plugin_id => $task_info) {
             $plugin = $this->createInstance($plugin_id);
-            $this->instances[$route_name][$level][$plugin_id] = $plugin;
+            $instances[$level][$plugin_id] = $plugin;
             // Normally, the link generator compares the href of every link with
             // the current path and sets the active class accordingly. But the
             // parents of the current local task may be on a different route in
@@ -223,7 +225,7 @@ class LocalTaskManager extends DefaultPluginManager implements LocalTaskManagerI
           $level++;
         } while ($next_parent);
       }
-
+      $this->instances[$route_name] = $instances;
     }
     return $this->instances[$route_name];
   }
